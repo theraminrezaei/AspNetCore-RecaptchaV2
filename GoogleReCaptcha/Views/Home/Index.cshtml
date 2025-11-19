@@ -1,0 +1,44 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var siteKey = ViewData["SiteKey"] as string ?? "";
+}
+
+
+<h1>Sample Form with Google reCAPTCHA v2</h1>
+
+
+@if (!string.IsNullOrEmpty(ViewBag.Message))
+{
+    <div class="alert">@ViewBag.Message</div>
+}
+
+
+<form asp-action="Index" method="post">
+    <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" />
+    </div>
+
+
+    <!-- hidden field to store reCAPTCHA token -->
+    <input type="hidden" name="gRecaptchaResponse" id="g-recaptcha-response" />
+
+
+    <!-- Google reCAPTCHA widget -->
+    <div class="g-recaptcha" data-sitekey="@siteKey"></div>
+
+
+    <button type="submit">Submit</button>
+    @Html.AntiForgeryToken()
+</form>
+
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+
+<script>
+    // Capture reCAPTCHA generated response on form submission
+    document.querySelector('form').addEventListener('submit', function () {
+        var token = document.querySelector('textarea[g-recaptcha-response]')?.value || document.getElementById('g-recaptcha-response')?.value;
+    });
+</script>
